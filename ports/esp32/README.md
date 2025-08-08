@@ -46,7 +46,7 @@ The steps to take are summarised below.
 To check out a copy of the IDF use git clone:
 
 ```bash
-$ git clone -b v5.2.2 --recursive https://github.com/espressif/esp-idf.git
+git clone -b v5.2.2 --recursive https://github.com/espressif/esp-idf.git
 ```
 
 You can replace `v5.2.2` with any other supported version.
@@ -57,18 +57,18 @@ If you already have a copy of the IDF then checkout a version compatible with
 MicroPython and update the submodules using:
 
 ```bash
-$ cd esp-idf
-$ git checkout v5.2.2
-$ git submodule update --init --recursive
+cd esp-idf
+git checkout v5.2.2
+git submodule update --init --recursive
 ```
 
 After you've cloned and checked out the IDF to the correct version, run the
 `install.sh` script:
 
 ```bash
-$ cd esp-idf
-$ ./install.sh       # (or install.bat on Windows)
-$ source export.sh   # (or export.bat on Windows)
+cd esp-idf
+./install.sh       # (or install.bat on Windows)
+source export.sh   # (or export.bat on Windows)
 ```
 
 The `install.sh` step only needs to be done once. You will need to source
@@ -82,15 +82,15 @@ built-in scripts to bytecode.  This can be done by (from the root of
 this repository):
 
 ```bash
-$ make -C mpy-cross
+make -C mpy-cross
 ```
 
 Then to build MicroPython for the ESP32 run:
 
 ```bash
-$ cd ports/esp32
-$ make submodules
-$ make
+cd ports/esp32
+make submodules
+make
 ```
 
 This will produce a combined `firmware.bin` image in the `build-ESP32_GENERIC/`
@@ -106,7 +106,7 @@ rebooting or logging out and in again. (Note: on some distributions this may
 be the `uucp` group, run `ls -la /dev/ttyUSB0` to check.)
 
 ```bash
-$ sudo adduser <username> dialout
+sudo adduser <username> dialout
 ```
 
 If you are installing MicroPython to your module for the first time, or
@@ -114,13 +114,13 @@ after installing any other firmware, you should first erase the flash
 completely:
 
 ```bash
-$ make erase
+make erase
 ```
 
 To flash the MicroPython firmware to your ESP32 use:
 
 ```bash
-$ make deploy
+make deploy
 ```
 
 The default ESP32 board build by the above commands is the `ESP32_GENERIC`
@@ -128,7 +128,7 @@ one, which should work on most ESP32 modules.  You can specify a different
 board by passing `BOARD=<board>` to the make commands, for example:
 
 ```bash
-$ make BOARD=ESP32_GENERIC_S3
+make BOARD=ESP32_GENERIC_S3
 ```
 
 Note: the above "make" commands are thin wrappers for the underlying `idf.py`
@@ -136,9 +136,9 @@ build tool that is part of the ESP-IDF.  You can instead use `idf.py` directly,
 for example:
 
 ```bash
-$ idf.py build
-$ idf.py -D MICROPY_BOARD=ESP32_GENERIC build
-$ idf.py flash
+idf.py build
+idf.py -D MICROPY_BOARD=ESP32_GENERIC build
+idf.py flash
 ```
 
 Some boards also support "variants", which are allow for small variations of
@@ -146,13 +146,13 @@ an otherwise similar board. For example different flash sizes or features. For
 example to build the `OTA` variant of `ESP32_GENERIC`.
 
 ```bash
-$ make BOARD=ESP32_GENERIC BOARD_VARIANT=OTA
+make BOARD=ESP32_GENERIC BOARD_VARIANT=OTA
 ```
 
 or to enable octal-SPIRAM support for the `ESP32_GENERIC_S3` board:
 
 ```bash
-$ make BOARD=ESP32_GENERIC BOARD_VARIANT=SPIRAM_OCT
+make BOARD=ESP32_GENERIC BOARD_VARIANT=SPIRAM_OCT
 ```
 
 
@@ -164,13 +164,13 @@ that is used for programming the firmware.  The baudrate for the REPL is
 115200 and you can use a command such as:
 
 ```bash
-$ picocom -b 115200 /dev/ttyUSB0
+picocom -b 115200 /dev/ttyUSB0
 ```
 
 or
 
 ```bash
-$ miniterm.py /dev/ttyUSB0 115200
+miniterm.py /dev/ttyUSB0 115200
 ```
 
 You can also use `idf.py monitor`.
